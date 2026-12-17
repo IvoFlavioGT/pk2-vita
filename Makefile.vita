@@ -1,0 +1,15 @@
+# Pekka Kana 2 - PS Vita (VitaSDK) build wrapper.
+#
+#   make -f Makefile.vita          -> bin/PekkaKana2-vita.vpk
+#   make -f Makefile.vita clean
+#
+# The real work is done by build-vita.sh (it does not need GNU make).
+# Packages needed in VitaSDK: sdl2 sdl2_image sdl2_mixer libzip
+
+all:
+	bash build-vita.sh
+
+clean:
+	bash build-vita.sh clean
+
+.PHONY: all clean

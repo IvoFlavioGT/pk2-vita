@@ -1,0 +1,32 @@
+//#########################
+//Pekka Kana 2
+//Copyright (c) 2003 Janne Kivilahti
+//#########################
+#pragma once
+
+#include "PFile.hpp"
+#include "types.hpp"
+
+namespace PSound {
+
+const int CHANNELS = 32;//16;
+
+int init(int buffer_size);
+int update();
+int terminate();
+
+bool is_playing(int channel);
+int  load_sfx(const PFile::File& file);
+int  set_channel(int channel, int panoramic, int volume);
+int  play_sfx(int index, int volume, int panoramic, int freq);
+int  free_sfx(int index);
+void reset_sfx();
+
+int  start_music(const PFile::File& file);
+void set_musicvolume(u8 volume);
+void set_musicvolume_now(u8 volume);
+void stop_music();
+
+int resume_music();
+
+}
